@@ -3,15 +3,16 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import Columns from '../components/Columns.astro';
-import Rows from '../components/Rows.astro';
+import ServicePath from '../components/ServicePath.astro';
 import CtaBand from '../components/CtaBand.astro';
 
 const questions = ['Quel est notre vrai niveau de maturité ?', 'On nous demande ISO/IEC 27001. Par où commencer ?', 'Qui peut former nos équipes ?'];
 const services = [
-  { title: 'Diagnostic', text: "Nous évaluons la maturité de votre système d'information par domaine. Vous repartez avec vos priorités et une feuille de route." },
-  { title: 'Gouvernance et risques', text: 'Nous construisons avec vous la politique de sécurité, la cartographie des risques et le schéma directeur.' },
-  { title: 'Certification', text: "Nous vous préparons à ISO/IEC 27001 : analyse d'écarts, mise en conformité, documentation et préparation de l'audit." },
-  { title: 'Formation', text: 'Nous formons vos équipes et sensibilisons vos collaborateurs, à partir de situations proches de leur métier.' },
+  { verb: 'Savoir', title: "Audit des systèmes d'information et de la sécurité", text: 'Nous examinons votre organisation, vos systèmes et votre niveau de sécurité. Vous repartez avec des constats clairs et des priorités.' },
+  { verb: 'Décider', title: 'Gouvernance et risques', text: 'Politique de sécurité, cartographie des risques, schéma directeur, préparation à ISO/IEC 27001 : nous fixons avec vous les règles et le cap.' },
+  { verb: 'Transformer', title: 'Projets de transformation numérique', text: 'Du cadrage à la mise en service, nous vous aidons à exprimer le besoin, choisir la solution, suivre les prestataires et embarquer les équipes.' },
+  { verb: 'Créer', title: 'Conception de solutions de confiance numérique', text: 'Quand aucun outil ne vous convient, nous le concevons avec vous : suivi de la conformité, gestion des risques, supervision, protection des données.' },
+  { verb: 'Transmettre', title: 'Formations capacitantes et certifiantes', text: 'Vos équipes pratiquent sur des situations proches de leur métier et se préparent aux certifications reconnues.', tags: ['COBIT', 'ITIL', 'ISO/IEC 27001'] },
 ];
 const method = [
   { title: 'Comprendre', text: 'Un premier échange pour cerner votre contexte, vos obligations et vos contraintes.' },
@@ -20,14 +21,14 @@ const method = [
   { title: 'Transmettre', text: 'Vos équipes gardent la main, avec ou sans Gëstu ETP.' },
 ];
 ---
-<Base title="Conseil et formation | Gëstu Group" description="Diagnostic, gouvernance et risques, préparation à ISO/IEC 27001 et formation : des experts pour décider, puis avancer." current="conseil">
+<Base title="Conseil et formation | Gëstu Group" description="Audit et sécurité, gouvernance et risques, projets numériques, conception de solutions et formation : un accompagnement jusqu'à l'autonomie." current="conseil">
   <PageHero kicker="Conseil et formation" title="Des experts pour décider, puis avancer" lead="Nos consultants vous aident à savoir où vous en êtes, à fixer vos priorités et à rendre vos équipes autonomes." tone="white">
     <div class="asks">
       <p>Vous vous demandez peut-être</p>
       <ul role="list">{questions.map((question) => <li>{question}</li>)}</ul>
     </div>
   </PageHero>
-  <Section title="Quatre façons de vous accompagner" tone="forest"><Rows items={services} /></Section>
+  <Section title="De la première question à l'autonomie" lead="Entrez par l'étape qui vous correspond. Rien n'oblige à les suivre toutes." tone="forest"><ServicePath items={services} /></Section>
   <Section title="Comment nous travaillons"><Columns items={method} /></Section>
   <Section title="Avec ou sans la plateforme" lead="Le conseil ne vous oblige pas à utiliser Gëstu ETP. Si vous la choisissez, nos consultants vous aident à y mettre en place vos référentiels, vos risques et vos politiques." tone="paper">
     <a class="btn btn-green" href="/etp">Découvrir Gëstu ETP</a>

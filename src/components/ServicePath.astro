@@ -1,0 +1,50 @@
+---
+/** Les services de conseil sur une ligne qui monte ; verticale sur tablette et téléphone. */
+interface Props {
+  items: { verb: string; title: string; text: string; tags?: string[] }[];
+}
+const icons = [
+  '<path d="M22 84V56a30 30 0 0 1 60 0v10M34 88V56a18 18 0 0 1 36 0v6M46 90V57a6 6 0 0 1 12 0v12"/><g class="acc"><circle cx="78" cy="80" r="18" fill="var(--forest)"/><path d="M91 93l15 15"/></g>',
+  '<circle cx="60" cy="60" r="44"/><path d="M60 16v9M60 95v9M16 60h9M95 60h9"/><path d="M78 42L67 67 42 78 53 53z" class="acc"/>',
+  '<path d="M14 98h22V76h24V54h24V32"/><path d="M84 32V12l22 8-22 8" class="acc"/><circle cx="14" cy="98" r="4"/>',
+  '<rect x="12" y="20" width="96" height="80" rx="8"/><path d="M12 38h96"/><path d="M60 48l20 7v13c0 12-8 19-20 24-12-5-20-12-20-24V55z" class="acc"/><path d="M51 69l7 7 12-13"/>',
+  '<path d="M60 18L110 42 60 66 10 42z"/><path d="M30 53v24c14 14 46 14 60 0V53"/><g class="acc"><path d="M110 42v30"/><circle cx="110" cy="80" r="6"/></g>',
+];
+const { items } = Astro.props;
+---
+<ul role="list" class="path">
+  {items.map(({ verb, title, text, tags }, i) => (
+    <li style={`--rise: ${items.length - 1 - i}`}>
+      {i < items.length - 1 && (
+        <svg class="link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100L100 0" vector-effect="non-scaling-stroke" /></svg>
+      )}
+      <span class="node"><svg viewBox="0 0 120 120" aria-hidden="true"><Fragment set:html={icons[i]} /></svg></span>
+      <strong>{verb}</strong>
+      <h3>{title}</h3>
+      <p>{text}</p>
+      {tags && <ul role="list" class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+    </li>
+  ))}
+</ul>
+<style>
+  .path { --gap: 28px; --step: 34px; --node: 92px; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap); }
+  .path > li { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; margin-top: calc(var(--rise) * var(--step)); }
+  .link { position: absolute; left: calc(var(--node) / 2); top: calc(var(--node) / 2 - var(--step)); width: calc(100% + var(--gap)); height: var(--step); overflow: visible; fill: none; stroke: var(--gold); stroke-width: 3; }
+  .node { position: relative; z-index: 1; display: grid; place-items: center; width: var(--node); height: var(--node); margin-bottom: 8px; border: 3px solid var(--gold); border-radius: 50%; background: var(--forest); }
+  .node svg { width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .node :global(.acc) { stroke: var(--gold); }
+  strong { color: var(--gold-light); font-size: 26px; line-height: 1.15; letter-spacing: -0.025em; }
+  h3 { font-size: 18px; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+  p { color: var(--soft); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .tags li { padding: 5px 12px; border: 1px solid var(--on-forest); border-radius: 6px; font-size: 15px; font-weight: 600; }
+  @media (max-width: 1040px) {
+    .path { --node: 76px; grid-template-columns: 1fr; gap: 0; }
+    .path > li { margin: 0; padding: 0 0 36px 100px; gap: 6px; max-width: 640px; }
+    .path > li:last-child { padding-bottom: 0; }
+    .path > li:not(:last-child)::before { content: ''; position: absolute; left: calc(var(--node) / 2 - 1.5px); top: 0; width: 3px; height: 100%; background: var(--gold); }
+    .link { display: none; }
+    .node { position: absolute; left: 0; top: 0; }
+    .node svg { width: 42px; height: 42px; }
+  }
+</style>
