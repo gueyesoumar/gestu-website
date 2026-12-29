@@ -1,0 +1,63 @@
+---
+/** Les lignes de l'empreinte relient des informations dispersées : tableur, politique, contrôles, risques, e-mail. */
+const threads = [
+  'M186 190V270C186 340 80 296 80 372',
+  'M374 190V270C374 340 480 296 480 372',
+  'M210 190V310C210 420 132 420 132 512',
+  'M350 190V310C350 420 428 420 428 512',
+  'M280 190V480',
+];
+const arches = [
+  'M186 190a94 94 0 0 1 188 0',
+  'M210 190a70 70 0 0 1 140 0',
+  'M234 288V190a46 46 0 0 1 92 0v98',
+  'M258 318V190a22 22 0 0 1 44 0v128',
+];
+const badges = [[132, 368], [532, 376], [186, 506], [482, 508], [338, 480]].map(([x, y]) => `translate(${x} ${y})`);
+---
+<figure>
+  <svg viewBox="0 0 560 640" role="img" aria-label="Illustration : un bouclier portant une empreinte, dont les lignes relient un tableur, une politique, une liste de contrôles, un graphique de risques et un e-mail.">
+    <rect width="560" height="640" fill="#d8f3dc" />
+    <path d="M280 28C320 56 364 68 410 70V200C410 300 350 368 280 400C210 368 150 300 150 200V70C196 68 240 56 280 28Z" fill="#1b4332" />
+    <g fill="none" stroke="#d4a843" stroke-width="11" stroke-linecap="round">
+      {threads.map((d) => <path d={d} />)}
+      {arches.map((d) => <path d={d} />)}
+    </g>
+    <g stroke="#1b4332" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-7 80 416)">
+        <rect x="18" y="368" width="124" height="96" rx="10" fill="#fff" />
+        <path d="M18 378a10 10 0 0 1 10-10h104a10 10 0 0 1 10 10v14H18z" fill="#40916c" />
+        <path d="M18 416h124M18 440h124M59 392v72M101 392v72" fill="none" />
+      </g>
+      <g transform="rotate(7 480 416)">
+        <rect x="418" y="372" width="124" height="88" rx="10" fill="#fff" />
+        <path d="M422 378l58 46l58-46" fill="#f3e3b5" />
+      </g>
+      <g transform="rotate(5 132 566)">
+        <rect x="78" y="508" width="108" height="114" rx="10" fill="#fff" />
+        <path d="M94 530h48M94 548h76M94 564h76M94 580h52" fill="none" />
+        <path d="M118 604c8-14 14-12 12 0c8-12 14-10 14 0c6-6 12-6 22-2" fill="none" stroke="#e07a5f" />
+      </g>
+      <g transform="rotate(-5 428 566)">
+        <rect x="372" y="510" width="112" height="110" rx="10" fill="#fff" />
+        <path d="M390 604v-24h18v24z" fill="#40916c" />
+        <path d="M419 604v-44h18v44z" fill="#d4a843" />
+        <path d="M448 604v-68h18v68z" fill="#e07a5f" />
+      </g>
+      <rect x="222" y="478" width="116" height="138" rx="10" fill="#fff" />
+      <path d="M274 510h46M274 546h46M274 582h46" fill="none" />
+      <path d="M240 510l8 8l14-16M240 546l8 8l14-16M240 582l8 8l14-16" fill="none" stroke="#40916c" stroke-width="5" />
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      {badges.map((transform) => (
+        <g transform={transform}><circle r="17" fill="#2d6a4f" /><path d="M-7 0l5 6l9-11" /></g>
+      ))}
+    </g>
+  </svg>
+  <figcaption>Des informations dispersées, enfin reliées.</figcaption>
+</figure>
+<style>
+  figure { margin: 0; }
+  svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+  figcaption { margin-top: 12px; color: var(--soft); font-size: 14px; }
+</style>
