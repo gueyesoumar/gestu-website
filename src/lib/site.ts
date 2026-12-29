@@ -11,10 +11,10 @@ interface Company {
 export const COMPANY: Company = {
   email: 'contact@gestugroup.com',
   phone: '+221 71 098 28 28',
-  address: null,
+  address: 'Cité des Jeunes Cadres Lébous, Yoff Océan, Dakar, Sénégal',
   legalName: 'Gëstu Group, SAS',
   registration: null,
-  publisher: null,
+  publisher: 'Seydina Oumar Gueye',
 };
 
 const LABELS: Record<keyof Company, string> = {
