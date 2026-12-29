@@ -45,7 +45,10 @@ const audiences = [
         <ul role="list">
           {Object.values(MODULES).map(({ name, topic, color }) => <li><span class="dot" style={`--dot: ${color}`} aria-hidden="true"></span><strong>{name}</strong><span class="what">{topic}</span></li>)}
         </ul>
-        <a class="btn" href="/etp">Découvrir Gëstu ETP</a>
+        <div class="actions">
+          <a class="btn" href="/etp">Découvrir Gëstu ETP</a>
+          <a class="btn btn-line" href="/etp#lundi">Lundi, 8 h 47. Que feriez-vous ?</a>
+        </div>
       </article>
       <article class="advice">
         <p class="label">Accompagnement</p>
@@ -94,7 +97,7 @@ const audiences = [
   .duo li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 15px 0; border-top: 1px solid var(--rule); }
   .duo li strong { flex: 1 1 170px; font-size: 18px; line-height: 1.3; }
   .duo .what { flex: 1.6 1 220px; line-height: 1.4; }
-  .duo .btn { margin-top: auto; }
+  .duo .actions, .advice .btn { margin-top: auto; }
   .dot { width: 14px; height: 14px; }
   .label { font-weight: 600; }
   .platform { --rule: var(--leaf); background: var(--forest); color: #fff; }
