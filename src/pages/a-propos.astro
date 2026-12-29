@@ -2,15 +2,31 @@
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Columns from '../components/Columns.astro';
+import Rows from '../components/Rows.astro';
+import TrustQuestions from '../components/TrustQuestions.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { company } from '../lib/site';
 
+const questions = [
+  { question: 'Que devons-nous respecter ?', text: 'Lois, normes, exigences des régulateurs et engagements envers les clients : la liste est longue, et elle change.' },
+  { question: 'À quoi sommes-nous exposés ?', text: "Tous les risques ne se valent pas. Il faut savoir lesquels peuvent vraiment arrêter l'activité." },
+  { question: 'Nos règles sont-elles appliquées ?', text: "Une politique signée ne protège personne tant que les équipes ne l'ont pas lue et mise en pratique." },
+  { question: 'Pouvons-nous le montrer ?', text: 'À un client, à un auditeur ou à une autorité, une affirmation ne suffit pas. Il faut des preuves à jour.' },
+];
 const method = [
-  { title: 'Voir', text: "Rassembler les faits. Une conformité sans preuve n'en est pas une." },
+  { title: 'Voir', text: "Rassembler les faits. Nous partons de ce qui existe : les pratiques, les documents, les systèmes." },
   { title: 'Comprendre', text: 'Relier un écart à son risque et à sa cause, avant de proposer une solution.' },
   { title: 'Contrôler', text: 'Décider, agir et vérifier que la correction tient dans le temps.' },
 ];
+const beliefs = [
+  { title: 'Une conformité se prouve', text: "Chaque conclusion doit pouvoir être reliée à un fait. C'est vrai dans nos missions de conseil comme dans notre plateforme." },
+  { title: 'La décision reste humaine', text: "Un outil peut rapprocher des informations et proposer. Conclure, accepter un risque ou valider une politique revient à des personnes identifiées." },
+  { title: 'Nos clients gardent la main', text: "Nous transmettons nos méthodes et nos livrables pour que vos équipes puissent continuer sans nous." },
+  { title: 'Le contexte compte', text: "Une norme internationale s'applique dans un pays, un secteur et une organisation. Nous tenons compte des textes locaux et des moyens réels de chacun." },
+  { title: 'Dire où nous en sommes', text: "Nous distinguons ce qui est disponible, ce qui est en préparation et ce qui est à venir. Ce site suit la même règle." },
+];
 ---
-<Base title="À propos | Gëstu Group" description="Gëstu, mot wolof : observer, examiner, chercher à comprendre. L'histoire et la méthode de Gëstu Group." current="a-propos">
+<Base title="À propos | Gëstu Group" description="Gëstu Group, à Dakar : pourquoi nous existons, notre vision de la confiance numérique, notre méthode et nos convictions." current="a-propos">
   <section class="tone tone-gold">
     <div class="wrap">
       <h1 lang="wo">gëstu</h1>
@@ -19,11 +35,30 @@ const method = [
   </section>
   <Section title="Pourquoi Gëstu Group existe">
     <div class="story">
-      <p>Gëstu Group est né au Sénégal d'un constat simple : des organisations solides, des enjeux réels, et des outils pensés pour d'autres contextes.</p>
-      <p>Nous avons choisi de construire ici une plateforme qui connaît les textes de la région autant que les normes internationales, et de former les équipes qui l'utilisent.</p>
+      <p class="first">Gëstu Group est né au Sénégal d'un constat simple : des organisations solides, des enjeux réels, et des outils pensés pour d'autres contextes.</p>
+      <div>
+        <p>Les exigences de sécurité et de conformité augmentent partout. Pour y répondre, beaucoup d'équipes travaillent encore avec des tableurs, des dossiers partagés et des échanges d'e-mails. L'information existe, mais elle est dispersée, et personne n'en a une vue complète.</p>
+        <p>Les outils du marché connaissent bien les normes internationales. Ils connaissent moins les textes sénégalais et ceux de la région, ou la façon dont les organisations y sont supervisées.</p>
+        <p>Nous avons donc choisi de concevoir notre propre plateforme, Gëstu ETP, et d'accompagner les équipes qui doivent faire vivre ces sujets au quotidien.</p>
+      </div>
     </div>
   </Section>
-  <Section title="Voir. Comprendre. Contrôler." lead="Notre signature est aussi notre méthode." tone="forest"><Columns items={method} /></Section>
+  <Section title="Donner un contenu à la confiance numérique" lead="L'expression est partout, sa définition beaucoup moins. Pour nous, une organisation inspire confiance quand elle sait répondre à quatre questions." tone="forest">
+    <TrustQuestions items={questions} />
+  </Section>
+  <Section title="Voir. Comprendre. Contrôler." lead="Notre signature est aussi notre méthode."><Columns items={method} numbered /></Section>
+  <Section title="Ce à quoi nous tenons" tone="paper"><Rows items={beliefs} /></Section>
+  <Section title="Un éditeur qui fait aussi du conseil" lead="Le terrain nous apprend ce que la plateforme doit savoir faire. La plateforme donne aux missions un cadre qui reste après notre départ.">
+    <div class="trades">
+      <a class="btn btn-forest" href="/etp">Découvrir Gëstu ETP</a>
+      <a class="btn btn-green" href="/conseil">Découvrir le conseil</a>
+    </div>
+    <dl>
+      <div><dt>Entreprise</dt><dd>{company('legalName')}</dd></div>
+      <div><dt>Activités</dt><dd>Édition de Gëstu ETP, conseil et formation</dd></div>
+      <div><dt>Adresse</dt><dd>{company('address')}</dd></div>
+    </dl>
+  </Section>
   <CtaBand title="Travaillons ensemble" text="Client, partenaire ou candidat, écrivez-nous." action="Nous contacter" tone="mint" />
 </Base>
 <style>
@@ -31,7 +66,14 @@ const method = [
   .tone-gold .wrap { display: flex; flex-direction: column; gap: clamp(36px, 6vw, 76px); }
   h1 { font-size: clamp(92px, 24vw, 300px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 800; }
   .tone-gold p { max-width: 34ch; font-size: clamp(22px, 2.8vw, 34px); line-height: 1.35; font-weight: 600; }
-  .story { display: flex; flex-wrap: wrap; gap: 24px 56px; font-size: 19px; color: var(--text); }
-  .story p { flex: 1 1 420px; min-width: 0; }
-  @media (max-width: 520px) { .story p { flex-basis: 100%; } }
+  .story { display: flex; flex-wrap: wrap; gap: 28px 72px; color: var(--text); }
+  .story > * { flex: 1 1 420px; min-width: 0; }
+  .story > div { display: flex; flex-direction: column; gap: 18px; font-size: 18px; }
+  .first { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
+  .trades { display: flex; flex-wrap: wrap; gap: 12px; }
+  dl { display: flex; flex-wrap: wrap; gap: 24px 40px; padding-top: 28px; border-top: 1px solid var(--rule); }
+  dl > div { flex: 1 1 260px; }
+  dt { margin-bottom: 4px; color: var(--soft); font-size: 15px; }
+  dd { margin: 0; font-weight: 600; }
+  @media (max-width: 520px) { .story > * { flex-basis: 100%; } }
 </style>
