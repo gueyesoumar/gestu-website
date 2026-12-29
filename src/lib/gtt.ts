@@ -1,42 +1,27 @@
-/** Cas client Grant Thornton Technologies. Chaque texte doit être validé par eux avant d'être renseigné. */
 interface CaseStudy {
-  activity: string | null;
-  modules: string | null;
+  activity: string;
+  modules: string;
+  /** Facultatif : la ligne disparaît tant que la date n'est pas connue. */
   since: string | null;
-  need: string | null;
-  usage: string | null;
-  result: string | null;
-  quote: string | null;
-  author: string | null;
+  need: string;
+  usage: string;
+  result: string;
+  /** Facultatif : uniquement des propos tenus et validés par leur auteur. */
+  quote: { text: string; author: string } | null;
 }
 
 export const GTT_CASE: CaseStudy = {
-  activity: null,
-  modules: null,
+  activity: "Conseil et audit des systèmes d'information, cybersécurité, transformation numérique",
+  modules: 'Comply',
   since: null,
-  need: null,
-  usage: null,
-  result: null,
+  need: "Une mission d'audit ou de mise en conformité réunit plusieurs consultants, un client et de nombreux documents. Le cabinet voulait donner à ses équipes un cadre de travail commun, quel que soit le référentiel.",
+  usage: "Gëstu ETP est en production au cabinet. Les équipes y préparent leurs missions, évaluent les contrôles, recueillent les preuves auprès du client et produisent le rapport.",
+  result: "Les échanges, les preuves, les constats et le rapport d'une mission sont réunis au même endroit. Le cabinet et son client suivent l'avancement à partir des mêmes informations.",
   quote: null,
-  author: null,
 };
 
-const LABELS: Record<keyof CaseStudy, string> = {
-  activity: 'Activité',
-  modules: 'Modules utilisés',
-  since: 'Date de début',
-  need: 'Ce que le cabinet cherchait à améliorer',
-  usage: 'Les missions menées dans la plateforme et les équipes concernées',
-  result: 'Un ou deux effets constatés',
-  quote: 'Citation validée',
-  author: 'Nom et fonction',
-};
+/** À passer à true seulement quand Grant Thornton Technologies a validé tous les textes ci-dessus. */
+export const GTT_CASE_APPROVED: boolean = false;
 
-const complete = Object.values(GTT_CASE).every((value) => value !== null);
-
-/** En production, la section et le lien qui y mène restent masqués tant que le cas est incomplet. */
-export const SHOW_GTT_CASE = complete || process.env.VERCEL_ENV !== 'production';
-
-export function gtt(key: keyof CaseStudy): string {
-  return GTT_CASE[key] ?? `[${LABELS[key]}]`;
-}
+/** En production, la section et le lien qui y mène restent masqués tant que le texte n'est pas validé. */
+export const SHOW_GTT_CASE = GTT_CASE_APPROVED || process.env.VERCEL_ENV !== 'production';

@@ -1,16 +1,17 @@
 ---
 import GttLogo from './GttLogo.astro';
-import { gtt } from '../lib/gtt';
+import { GTT_CASE, GTT_CASE_APPROVED } from '../lib/gtt';
 
+const { activity, modules, since, need, usage, result, quote } = GTT_CASE;
 const facts = [
-  { label: 'Activité', value: gtt('activity') },
-  { label: 'Modules utilisés', value: gtt('modules') },
-  { label: 'Depuis', value: gtt('since') },
+  { label: 'Activité', value: activity },
+  { label: 'Module utilisé', value: modules },
+  ...(since ? [{ label: 'Depuis', value: since }] : []),
 ];
 const steps = [
-  { title: 'Le besoin', text: gtt('need') },
-  { title: "L'usage", text: gtt('usage') },
-  { title: 'Ce qui a changé', text: gtt('result') },
+  { title: 'Le besoin', text: need },
+  { title: "L'usage", text: usage },
+  { title: 'Ce qui a changé', text: result },
 ];
 ---
 <section id="grant-thornton-technologies" class="tone tone-white">
@@ -20,12 +21,15 @@ const steps = [
       <dl>{facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     </div>
     <div class="main">
+      {!GTT_CASE_APPROVED && <p class="draft">Projet de texte, à valider par Grant Thornton Technologies</p>}
       <h2 class="h2">Comment Grant Thornton Technologies conduit ses missions avec Gëstu ETP</h2>
       <div>{steps.map(({ title, text }) => <div class="step"><h3>{title}</h3><p>{text}</p></div>)}</div>
-      <figure>
-        <blockquote>«&nbsp;{gtt('quote')}&nbsp;»</blockquote>
-        <figcaption>{gtt('author')}, Grant Thornton Technologies</figcaption>
-      </figure>
+      {quote && (
+        <figure>
+          <blockquote>«&nbsp;{quote.text}&nbsp;»</blockquote>
+          <figcaption>{quote.author}, Grant Thornton Technologies</figcaption>
+        </figure>
+      )}
       <p class="note">Grant Thornton Technologies est client de Gëstu ETP et partenaire de Gëstu Group.</p>
     </div>
   </div>
@@ -41,6 +45,7 @@ const steps = [
   .step { display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 20px 0; border-top: 1px solid var(--rule); }
   h3 { flex: 0 0 170px; font-size: 20px; line-height: 1.4; }
   .step p { flex: 1 1 300px; min-width: 0; color: var(--soft); }
+  .draft { align-self: flex-start; padding: 6px 14px; border-radius: 6px; background: var(--gold); color: var(--forest); font-size: 15px; font-weight: 600; }
   figure { margin: 0; padding: clamp(24px, 3vw, 36px); border-radius: 12px; background: var(--mint); color: var(--forest); }
   blockquote { margin: 0 0 14px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
   @media (max-width: 520px) { .side, .main { flex-basis: 100%; } }
