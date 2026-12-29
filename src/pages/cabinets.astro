@@ -6,6 +6,8 @@ import Section from '../components/Section.astro';
 import Columns from '../components/Columns.astro';
 import ModuleList from '../components/ModuleList.astro';
 import CtaBand from '../components/CtaBand.astro';
+import GttCase from '../components/GttCase.astro';
+import { SHOW_GTT_CASE } from '../lib/gtt';
 import { AUDIENCE_NAV } from '../lib/site';
 
 const sides = [
@@ -22,6 +24,7 @@ const brand = [
   <PageHero kicker="Pour qui" title="Consacrez votre temps à l'audit, pas à sa logistique" lead="Toutes vos missions dans un même outil, à votre marque, avec un espace pour chaque client." tone="mint" subnav={{ label: 'Publics', items: AUDIENCE_NAV }}>
     <Situation quote="Nous passons plus de temps sur les rapports que sur l'audit." items={['Des tableurs différents selon les équipes', 'Des preuves dispersées dans les boîtes mail', 'Des relances faites à la main']} />
   </PageHero>
+  {SHOW_GTT_CASE && <GttCase />}
   <Section title="Ce que voit votre équipe, ce que voit votre client" lead="Les deux côtés de la mission avancent ensemble, chacun avec ses propres droits.">
     <div class="sides">
       {sides.map(({ title, items }) => <div><h3>{title}</h3><ul role="list">{items.map((item) => <li>{item}</li>)}</ul></div>)}

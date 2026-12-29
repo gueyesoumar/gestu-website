@@ -1,0 +1,18 @@
+---
+import GttLogo from './GttLogo.astro';
+import { SHOW_GTT_CASE } from '../lib/gtt';
+---
+<section class="tone tone-gold" aria-label="Client et partenaire">
+  <div class="wrap">
+    <GttLogo />
+    <p>Grant Thornton Technologies utilise Gëstu ETP pour ses missions et intervient à nos côtés sur des projets communs.</p>
+    {SHOW_GTT_CASE && <a href="/cabinets#grant-thornton-technologies">Lire leur expérience</a>}
+  </div>
+</section>
+<style>
+  section { padding: clamp(32px, 4vw, 48px) var(--gutter); }
+  .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 44px; }
+  p { flex: 1 1 380px; min-width: 0; font-size: clamp(20px, 2vw, 25px); line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
+  a { padding: 10px 0; color: var(--forest); font-weight: 700; }
+  @media (max-width: 520px) { p { flex-basis: 100%; } }
+</style>

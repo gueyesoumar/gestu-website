@@ -18,7 +18,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+html:focus-within { scroll-behavior: smooth; }
 body { margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.6; color: var(--ink); background: #fff; }
 h1, h2, h3, p, ol, ul { margin: 0; }
 ol[role='list'], ul[role='list'] { padding: 0; list-style: none; }
@@ -54,4 +55,4 @@ a:hover { color: var(--forest); }
 .tone-forest { background: var(--forest); color: #fff; --soft: var(--on-forest); --rule: var(--leaf); }
 .tone-forest .note { color: var(--on-forest); }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html:focus-within { scroll-behavior: auto; } }
