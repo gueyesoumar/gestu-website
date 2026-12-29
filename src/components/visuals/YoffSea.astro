@@ -1,0 +1,47 @@
+---
+/** Soleil à l'horizon de l'océan, à Yoff : les arcs reprennent l'empreinte du logo. */
+const HORIZON = 372;
+const arcs = [44, 78, 112, 146, 180, 214];
+const glints = [190, 150, 172, 112, 134, 84, 98, 52, 60].map(
+  (width, index) => `M${280 - width / 2 + (index % 2 ? 10 : -8)} ${398 + index * 22}h${width}`,
+);
+const waves = [410, 454, 498, 542, 586].map((y, index) => `M${index % 2 ? -50 : -10} ${y}${'q25-12 50 0t50 0'.repeat(7)}`);
+---
+<figure>
+  <svg viewBox="0 0 560 640" role="img" aria-label="Illustration : le soleil à l'horizon de l'océan, une pirogue au premier plan.">
+    <rect width="560" height="640" fill="#d8f3dc" />
+    <circle cx="280" cy={HORIZON} r="232" fill="#f3e3b5" />
+    <g fill="none" stroke-width="16">
+      {arcs.map((r, index) => (
+        <path d={`M${280 - r} ${HORIZON}a${r} ${r} 0 0 1 ${2 * r} 0`} stroke={index % 2 ? '#d4a843' : '#b98d2c'} />
+      ))}
+    </g>
+    <circle cx="280" cy={HORIZON} r="18" fill="#b98d2c" />
+    <g fill="none" stroke="#1b4332" stroke-width="4" stroke-linecap="round">
+      <path d="M84 118q14-14 26 0q12-14 26 0" />
+      <path d="M150 82q10-10 19 0q9-10 19 0" />
+      <path d="M432 96q12-12 22 0q10-12 22 0" />
+    </g>
+    <rect y={HORIZON} width="560" height="268" fill="#1b4332" />
+    <g fill="none" stroke="#2d6a4f" stroke-width="5" stroke-linecap="round">
+      {waves.map((d) => <path d={d} />)}
+    </g>
+    <g stroke="#d4a843" stroke-width="7" stroke-linecap="round">
+      {glints.map((d) => <path d={d} />)}
+    </g>
+    <g transform="translate(92 462)">
+      <path d="M150 34V-96" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+      <path d="M153-94c26 2 44 14 66 8c-8 16-8 26 0 40c-22 6-40-6-66-6z" fill="#e07a5f" />
+      <path d="M0 0c60 44 290 44 372-22c-22 70-66 98-132 98H112C52 76 14 50 0 0z" fill="#fff" />
+      <path d="M8 18c68 40 270 38 346-14c-7 14-15 26-24 36C240 74 90 74 24 44c-6-7-12-16-16-26z" fill="#e07a5f" />
+      <path d="M24 44c66 30 216 30 306-4c-24 26-54 36-90 36H112C72 76 44 64 24 44z" fill="#d4a843" />
+    </g>
+    <path d="M60 550q26-13 52 0t52 0t52 0t52 0t52 0t52 0t52 0t52 0" fill="none" stroke="#95d5b2" stroke-width="6" stroke-linecap="round" />
+  </svg>
+  <figcaption>L'océan à Yoff, Dakar, où nous sommes installés. Illustration.</figcaption>
+</figure>
+<style>
+  figure { margin: 0; }
+  svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+  figcaption { margin-top: 12px; color: var(--soft); font-size: 14px; }
+</style>

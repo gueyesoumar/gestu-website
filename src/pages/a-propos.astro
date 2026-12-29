@@ -4,6 +4,7 @@ import Section from '../components/Section.astro';
 import Columns from '../components/Columns.astro';
 import Rows from '../components/Rows.astro';
 import TrustQuestions from '../components/TrustQuestions.astro';
+import YoffSea from '../components/visuals/YoffSea.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { company } from '../lib/site';
 
@@ -35,12 +36,13 @@ const beliefs = [
   </section>
   <Section title="Pourquoi Gëstu Group existe">
     <div class="story">
-      <p class="first">Gëstu Group est né au Sénégal d'un constat simple : des organisations solides, des enjeux réels, et des outils pensés pour d'autres contextes.</p>
-      <div>
+      <div class="text">
+        <p class="first">Gëstu Group est né au Sénégal d'un constat simple : des organisations solides, des enjeux réels, et des outils pensés pour d'autres contextes.</p>
         <p>Les exigences de sécurité et de conformité augmentent partout. Pour y répondre, beaucoup d'équipes travaillent encore avec des tableurs, des dossiers partagés et des échanges d'e-mails. L'information existe, mais elle est dispersée, et personne n'en a une vue complète.</p>
         <p>Les outils du marché connaissent bien les normes internationales. Ils connaissent moins les textes sénégalais et ceux de la région, ou la façon dont les organisations y sont supervisées.</p>
         <p>Nous avons donc choisi de concevoir notre propre plateforme, Gëstu ETP, et d'accompagner les équipes qui doivent faire vivre ces sujets au quotidien.</p>
       </div>
+      <div class="art"><YoffSea /></div>
     </div>
   </Section>
   <Section title="Donner un contenu à la confiance numérique" lead="L'expression est partout, sa définition beaucoup moins. Pour nous, une organisation inspire confiance quand elle sait répondre à quatre questions." tone="forest">
@@ -66,14 +68,14 @@ const beliefs = [
   .tone-gold .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 72px; }
   h1 { padding-bottom: 0.12em; font-size: clamp(64px, 10vw, 128px); line-height: 1; letter-spacing: -0.05em; font-weight: 800; }
   .tone-gold p { flex: 1 1 340px; min-width: 0; max-width: 44ch; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.45; font-weight: 600; }
-  .story { display: flex; flex-wrap: wrap; gap: 28px 72px; color: var(--text); }
-  .story > * { flex: 1 1 420px; min-width: 0; }
-  .story > div { display: flex; flex-direction: column; gap: 18px; font-size: 18px; }
-  .first { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
+  .story { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px; color: var(--text); }
+  .text { flex: 1.25 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px; font-size: 18px; }
+  .art { flex: 1 1 340px; min-width: 0; max-width: 500px; }
+  .text .first { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
   .trades { display: flex; flex-wrap: wrap; gap: 12px; }
   dl { display: flex; flex-wrap: wrap; gap: 24px 40px; padding-top: 28px; border-top: 1px solid var(--rule); }
   dl > div { flex: 1 1 260px; }
   dt { margin-bottom: 4px; color: var(--soft); font-size: 15px; }
   dd { margin: 0; font-weight: 600; }
-  @media (max-width: 520px) { .story > *, .tone-gold p { flex-basis: 100%; } }
+  @media (max-width: 520px) { .text, .art, .tone-gold p { flex-basis: 100%; } }
 </style>
