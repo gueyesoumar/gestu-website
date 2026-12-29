@@ -17,7 +17,7 @@ const questions = [
 const method = [
   { title: 'Voir', text: "Rassembler les faits. Nous partons de ce qui existe : les pratiques, les documents, les systèmes." },
   { title: 'Comprendre', text: 'Relier un écart à son risque et à sa cause, avant de proposer une solution.' },
-  { title: 'Contrôler', text: 'Décider, agir et vérifier que la correction tient dans le temps.' },
+  { title: 'Maîtriser', text: 'Décider, agir et donner aux équipes les moyens de tenir dans la durée.' },
 ];
 const beliefs = [
   { title: 'La confiance se gagne dans la durée', text: "Elle ne tient pas à un document ou à un certificat. Elle vient de ce que l'on fait chaque jour, et de ce que l'on corrige." },
@@ -48,7 +48,7 @@ const beliefs = [
   <Section title="Donner un contenu à la confiance numérique" lead="L'expression est partout, sa définition beaucoup moins. Pour nous, une organisation inspire confiance quand elle sait répondre à quatre questions." tone="mint">
     <TrustQuestions items={questions} />
   </Section>
-  <Section title="Voir. Comprendre. Contrôler." lead="Notre signature est aussi notre méthode."><Columns items={method} numbered /></Section>
+  <Section title="Voir. Comprendre. Maîtriser." lead="Notre signature est aussi notre méthode."><Columns items={method} numbered /></Section>
   <Section title="Ce à quoi nous tenons" tone="paper"><Rows items={beliefs} /></Section>
   <Section title="Un éditeur qui fait aussi du conseil" lead="Le terrain nous apprend ce que la plateforme doit savoir faire. La plateforme donne aux missions un cadre qui reste après notre départ.">
     <div class="trades">
