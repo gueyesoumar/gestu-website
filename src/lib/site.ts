@@ -9,10 +9,10 @@ interface Company {
 }
 
 export const COMPANY: Company = {
-  email: null,
-  phone: null,
+  email: 'contact@gestugroup.com',
+  phone: '+221 71 098 28 28',
   address: null,
-  legalName: null,
+  legalName: 'Gëstu Group, SAS',
   registration: null,
   publisher: null,
 };
