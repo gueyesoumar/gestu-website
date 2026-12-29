@@ -1,0 +1,12 @@
+---
+/** Page à partager : même expérience que sur /etp, hors du menu. */
+import Base from '../layouts/Base.astro';
+import MondayStory from '../components/MondayStory.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const image = { src: '/partage-lundi.png', alt: "Lundi, 8 h 47. Un ordinateur a disparu. Que feriez-vous ?" };
+---
+<Base title="Lundi, 8 h 47. Un ordinateur a disparu. Que feriez-vous ?" description="Trois décisions, deux minutes, et votre empreinte de confiance se dessine. Une mise en situation proposée par Gëstu Group." image={image}>
+  <MondayStory standalone />
+  <CtaBand tone="mint" title="Le lundi suivant, tout est relié" text="Gëstu ETP réunit vos risques, vos politiques et votre conformité dans un même écosystème." action="Découvrir Gëstu ETP" href="/etp" />
+</Base>

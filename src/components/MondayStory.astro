@@ -5,15 +5,23 @@ const arch = (r: number, left: number, right: number): string => `M${210 - r} ${
 const thin = [arch(190, 280, 250), arch(137, 362, 330), arch(83, 404, 398), arch(29, 380, 410)];
 const thick = [arch(164, 330, 290), arch(110, 388, 360), arch(56, 400, 420)];
 const [first] = MOMENTS;
+
+interface Props {
+  /** Vrai sur la page dédiée : le titre devient celui de la page. */
+  standalone?: boolean;
+}
+const { standalone = false } = Astro.props;
+const Title = standalone ? 'h1' : 'h2';
+const Scene = standalone ? 'h2' : 'h3';
 ---
-<section id="lundi" class="monday">
+<section id="lundi" class="monday" data-heading={Scene}>
   <div class="wrap">
-    <h2 class="h2">Et si cela arrivait lundi ?</h2>
+    <Title class="h2">{standalone ? 'Que feriez-vous lundi matin ?' : 'Et si cela arrivait lundi ?'}</Title>
     <div class="play">
       <div class="story">
         <p class="clock"><span>Lundi</span><strong data-time>{first.time}</strong></p>
         <div class="live" data-live>
-          <h3>{first.scene}</h3>
+          <Scene>{first.scene}</Scene>
           <noscript><p class="ask">Cette mise en situation a besoin de JavaScript. Vous pouvez aussi nous demander une démonstration depuis la page Contact.</p></noscript>
         </div>
       </div>
@@ -59,7 +67,7 @@ const [first] = MOMENTS;
   /* Contenu créé par le script : les styles restent limités à .live. */
   .live, .live :global(.you) { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
   .live :global([data-focus]:focus) { outline: 0; }
-  .live :global(h3) { font-size: clamp(25px, 2.7vw, 35px); line-height: 1.16; letter-spacing: -0.03em; text-wrap: balance; }
+  .live :global(:is(h2, h3)) { font-size: clamp(25px, 2.7vw, 35px); line-height: 1.16; letter-spacing: -0.03em; text-wrap: balance; }
   .live :global(.ask) { font-size: 19px; line-height: 1.45; }
   .live :global(.soft) { font-size: 15px; color: var(--on-forest); }
   .live :global(.choices) { display: grid; gap: 10px; width: 100%; max-width: 480px; }
@@ -71,7 +79,7 @@ const [first] = MOMENTS;
   .live :global(.reaction p) { font-size: 20px; line-height: 1.4; font-weight: 600; }
   .live :global(.reaction .link) { margin-top: 8px; font-size: 16px; font-weight: 400; color: var(--on-forest); }
   .live :global(.you) { margin-top: 8px; }
-  .live :global(.you h3) { color: var(--gold-light); }
+  .live :global(.you :is(h2, h3)) { color: var(--gold-light); }
   .live :global(.todo) { width: 100%; max-width: 560px; }
   .live :global(.todo li) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding: 13px 0; border-top: 1px solid var(--leaf); }
   .live :global(.todo span) { color: var(--gold-light); }

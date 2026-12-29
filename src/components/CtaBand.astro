@@ -3,9 +3,10 @@ interface Props {
   title: string;
   text: string;
   action?: string;
+  href?: string;
   tone?: 'gold' | 'mint';
 }
-const { title, text, action = 'Demander une démonstration', tone = 'gold' } = Astro.props;
+const { title, text, action = 'Demander une démonstration', href = '/contact', tone = 'gold' } = Astro.props;
 ---
 <section class:list={['tone', `tone-${tone}`]}>
   <div class="wrap">
@@ -13,7 +14,7 @@ const { title, text, action = 'Demander une démonstration', tone = 'gold' } = A
       <h2 class="h2">{title}</h2>
       <p class="lead">{text}</p>
     </div>
-    <a class="btn btn-forest" href="/contact">{action}</a>
+    <a class="btn btn-forest" href={href}>{action}</a>
   </div>
 </section>
 <style>

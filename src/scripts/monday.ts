@@ -20,6 +20,7 @@ export function startMonday(root: HTMLElement): void {
   const lines = [...root.querySelectorAll<SVGPathElement>('[data-line]')];
   const states = [...root.querySelectorAll<HTMLElement>('[data-state]')];
   if (!time || !live) return;
+  const level = root.dataset.heading ?? 'h3';
   let path: StoryModule[] = [];
   let answers: Answer[] = [];
 
@@ -34,7 +35,7 @@ export function startMonday(root: HTMLElement): void {
     if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' });
   };
   const heading = (text: string): HTMLElement => {
-    const node = el('h3', '', text);
+    const node = el(level, '', text);
     node.dataset.focus = '';
     return node;
   };
@@ -75,7 +76,7 @@ export function startMonday(root: HTMLElement): void {
     const replies = ANSWERS.map(({ value, label }) => button(label, '', () => { answers.push(value); scene(true); }));
     show(moment.time, [
       el('div', 'reaction', name, reaction, ...(link ? [el('p', 'link', link)] : [])),
-      el('div', 'you', el('h3', '', 'Et chez vous ?'), el('p', 'ask', moment.question), el('div', 'answers', ...replies)),
+      el('div', 'you', el(level, '', 'Et chez vous ?'), el('p', 'ask', moment.question), el('div', 'answers', ...replies)),
     ], true);
   };
 
