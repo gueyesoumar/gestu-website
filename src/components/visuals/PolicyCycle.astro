@@ -1,0 +1,19 @@
+---
+const steps = [
+  { name: 'Brouillon', text: "Rédigée, importée ou préparée avec l'aide de l'IA" },
+  { name: 'En revue', text: 'Relue par les personnes concernées' },
+  { name: 'Approuvée', text: 'Validée par une personne habilitée' },
+  { name: 'Publiée', text: 'Portée à la connaissance des équipes', on: true },
+  { name: 'Révision', text: "Reprise à l'échéance ou quand le contexte change" },
+];
+---
+<ol role="list" aria-label="Cycle de vie d'une politique">
+  {steps.map(({ name, text, on }) => <li class:list={{ on }}><strong>{name}</strong>{text}</li>)}
+</ol>
+<style>
+  li { position: relative; padding: 0 0 28px 42px; color: var(--on-forest); line-height: 1.5; }
+  li::before { content: ''; position: absolute; left: 0; top: 0; z-index: 1; width: 22px; height: 22px; border: 3px solid var(--gold); border-radius: 50%; background: var(--forest); }
+  li.on::before { background: var(--gold); }
+  li:not(:last-child)::after { content: ''; position: absolute; left: 9.5px; top: 20px; bottom: 0; width: 3px; background: var(--gold); }
+  strong { display: block; padding-bottom: 6px; font-size: 22px; line-height: 1.1; color: #fff; }
+</style>

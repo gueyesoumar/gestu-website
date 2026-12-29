@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Columns from '../../components/Columns.astro';
+import Rows from '../../components/Rows.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PolicyCycle from '../../components/visuals/PolicyCycle.astro';
+import { ETP_NAV } from '../../lib/site';
+
+const starts = [
+  { title: 'Importer', text: 'Reprenez vos documents existants, puis suivez leurs versions et leur prochaine révision.' },
+  { title: 'Rédiger', text: "Écrivez directement dans la plateforme et gardez l'historique des versions." },
+  { title: "Préparer avec l'IA", text: 'Obtenez une première version à relire. Elle suit ensuite le même circuit de validation que les autres.' },
+];
+const proofs = [
+  { title: 'Prise de connaissance', text: "Chaque collaborateur atteste qu'il a lu la politique. Vous voyez le taux d'adoption." },
+  { title: 'Application', text: 'Un responsable atteste si elle est appliquée, partiellement appliquée ou non vérifiée, avec un justificatif.' },
+  { title: 'Couverture', text: "Comparez vos politiques à celles qu'attend un référentiel, et repérez celles qui manquent." },
+  { title: 'Preuve en audit', text: "Une politique liée à un contrôle est proposée à l'auditeur. C'est lui qui juge si elle suffit." },
+];
+---
+<Base title="Gëstu Policy, gestion des politiques | Gëstu Group" description="Rédigez, validez et diffusez vos politiques, puis vérifiez qu'elles sont lues et appliquées." current="etp">
+  <PageHero kicker="Gëstu Policy" title="Des politiques lues, appliquées et tenues à jour" lead="Une politique utile ne dort pas dans un dossier. Policy suit chacune d'elles, de sa rédaction à sa prochaine révision." subnav={{ label: 'Modules', items: ETP_NAV }}>
+    <PolicyCycle />
+  </PageHero>
+  <Section title="Partez de ce que vous avez" tone="mint"><Columns items={starts} /></Section>
+  <Section title="Publier ne suffit pas" lead="Policy distingue une politique publiée d'une politique réellement suivie."><Rows items={proofs} /></Section>
+  <CtaBand title="Faites le point sur vos politiques" text="Nous regardons avec vous ce qui existe, ce qui manque et ce qui doit être révisé." />
+</Base>

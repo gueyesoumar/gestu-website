@@ -1,0 +1,31 @@
+---
+import ContactForm from './ContactForm.astro';
+import { COMPANY, company } from '../lib/site';
+interface Props {
+  heading?: 'h1' | 'h2';
+}
+const { heading: Heading = 'h2' } = Astro.props;
+---
+<section id="contact" class="tone tone-white">
+  <div class="wrap">
+    <div class="copy">
+      <Heading class={Heading}>Parlons de votre besoin</Heading>
+      <p class="lead">Dites-nous où vous en êtes. Nous vous proposerons un échange ou une démonstration adaptée à votre situation.</p>
+      <address>
+        {COMPANY.email ? <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> : <span>{company('email')}</span>}
+        {COMPANY.phone ? <a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`}>{COMPANY.phone}</a> : <span>{company('phone')}</span>}
+        <span>{company('address')}</span>
+      </address>
+    </div>
+    <div class="form"><ContactForm /></div>
+  </div>
+</section>
+<style>
+  section { padding: clamp(56px, 8vw, 104px) var(--gutter); }
+  .wrap { display: flex; flex-wrap: wrap; gap: 40px 72px; }
+  .copy { flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; }
+  .lead { color: var(--soft); }
+  address { display: flex; flex-direction: column; gap: 6px; font-style: normal; font-weight: 600; }
+  .form { flex: 1.4 1 420px; min-width: 0; }
+  @media (max-width: 520px) { .copy, .form { flex-basis: 100%; } }
+</style>

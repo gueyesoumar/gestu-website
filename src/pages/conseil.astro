@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Columns from '../components/Columns.astro';
+import Rows from '../components/Rows.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const questions = ['Quel est notre vrai niveau de maturité ?', 'On nous demande ISO/IEC 27001. Par où commencer ?', 'Qui peut former nos équipes ?'];
+const services = [
+  { title: 'Diagnostic', text: "Nous évaluons la maturité de votre système d'information par domaine. Vous repartez avec vos priorités et une feuille de route." },
+  { title: 'Gouvernance et risques', text: 'Nous construisons avec vous la politique de sécurité, la cartographie des risques et le schéma directeur.' },
+  { title: 'Certification', text: "Nous vous préparons à ISO/IEC 27001 : analyse d'écarts, mise en conformité, documentation et préparation de l'audit." },
+  { title: 'Formation', text: 'Nous formons vos équipes et sensibilisons vos collaborateurs, à partir de situations proches de leur métier.' },
+];
+const method = [
+  { title: 'Comprendre', text: 'Un premier échange pour cerner votre contexte, vos obligations et vos contraintes.' },
+  { title: 'Cadrer', text: 'Un périmètre, des livrables et un calendrier convenus avant de commencer.' },
+  { title: 'Réaliser', text: 'Des points réguliers et des livrables que vos équipes peuvent reprendre.' },
+  { title: 'Transmettre', text: 'Vos équipes gardent la main, avec ou sans Gëstu ETP.' },
+];
+---
+<Base title="Conseil et formation | Gëstu Group" description="Diagnostic, gouvernance et risques, préparation à ISO/IEC 27001 et formation : des experts pour décider, puis avancer." current="conseil">
+  <PageHero kicker="Conseil et formation" title="Des experts pour décider, puis avancer" lead="Nos consultants vous aident à savoir où vous en êtes, à fixer vos priorités et à rendre vos équipes autonomes." tone="white">
+    <div class="asks">
+      <p>Vous vous demandez peut-être</p>
+      <ul role="list">{questions.map((question) => <li>{question}</li>)}</ul>
+    </div>
+  </PageHero>
+  <Section title="Quatre façons de vous accompagner" tone="forest"><Rows items={services} /></Section>
+  <Section title="Comment nous travaillons"><Columns items={method} /></Section>
+  <Section title="Avec ou sans la plateforme" lead="Le conseil ne vous oblige pas à utiliser Gëstu ETP. Si vous la choisissez, nos consultants vous aident à y mettre en place vos référentiels, vos risques et vos politiques." tone="paper">
+    <a class="btn btn-green" href="/etp">Découvrir Gëstu ETP</a>
+  </Section>
+  <CtaBand title="Décrivez-nous votre situation" text="Même si votre besoin n'est pas encore clair, c'est un bon point de départ." action="Parler à un expert" />
+</Base>
+<style>
+  .asks { padding: clamp(24px, 3.4vw, 40px); border-radius: 12px; background: var(--mint); color: var(--forest); }
+  .asks p { margin-bottom: 14px; font-size: 20px; font-weight: 700; }
+  li { padding: 16px 0; border-top: 1px solid #9fcfae; font-size: 19px; line-height: 1.45; }
+</style>

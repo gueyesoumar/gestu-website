@@ -1,0 +1,29 @@
+---
+import { MODULES, type ModuleKey } from '../lib/site';
+const steps: { module: ModuleKey; title: string; text: string; result: string }[] = [
+  { module: 'comply', title: "L'audit révèle un écart", text: "Trois comptes d'anciens collaborateurs sont encore actifs. L'auditeur documente le constat et formule sa recommandation.", result: 'Le constat est versé au registre des risques.' },
+  { module: 'risk', title: "L'écart devient un risque", text: "Le risque d'accès non autorisé est évalué, puis relié aux contrôles et aux politiques qui peuvent le réduire.", result: 'La politique de gestion des accès est reliée au risque.' },
+  { module: 'policy', title: 'La politique est révisée', text: 'Elle prévoit désormais le retrait des accès le jour du départ. Les équipes en prennent connaissance et son application est attestée.', result: 'Une fois appliquée, elle fait baisser le risque.' },
+  { module: 'comply', title: "L'audit suivant en profite", text: "La politique est proposée à l'auditeur comme élément de preuve. C'est toujours lui qui décide si le contrôle est conforme.", result: "Le travail déjà fait sert à l'audit suivant." },
+];
+---
+<ol role="list">
+  {steps.map(({ module, title, text, result }) => (
+    <li>
+      <p class="module"><span class="dot" style={`--dot: ${MODULES[module].color}`} aria-hidden="true"></span>Gëstu {MODULES[module].name}</p>
+      <h3>{title}</h3>
+      <p class="text">{text}</p>
+      <p class="result">{result}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  ol { display: flex; flex-wrap: wrap; gap: 40px 24px; }
+  li { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .module { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; }
+  .module::after { content: ''; flex: 1; height: 2px; background: var(--gold); }
+  .dot { width: 20px; height: 20px; }
+  h3 { font-size: 21px; line-height: 1.25; letter-spacing: -0.02em; }
+  .text { flex: 1; color: var(--text); }
+  .result { padding: 14px 16px; border-radius: 10px; background: var(--mist); color: var(--forest); font-weight: 600; line-height: 1.45; }
+</style>

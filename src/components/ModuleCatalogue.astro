@@ -1,0 +1,49 @@
+---
+import { MODULES, type ModuleKey } from '../lib/site';
+const available: { key: ModuleKey; title: string; text: string; audience: string }[] = [
+  { key: 'comply', title: 'Mener vos audits et suivre votre conformité', text: "Missions, questionnaires, preuves, constats, plans d'action et rapports, avec un espace dédié pour chaque client audité.", audience: 'Pour les cabinets et les entreprises' },
+  { key: 'regul', title: "Superviser un parc d'assujettis", text: 'Registre des entités, missions de contrôle, mesures graduées et traçabilité des décisions.', audience: 'Pour les autorités de régulation' },
+  { key: 'risk', title: 'Cartographier et traiter vos risques', text: 'Scénarios de menace, évaluation et traitement, reliés à vos contrôles.', audience: 'Pour les RSSI et les directions des risques' },
+  { key: 'policy', title: 'Faire vivre vos politiques', text: "Rédaction, validation, diffusion et suivi de l'adoption par les équipes.", audience: 'Pour la gouvernance et la sécurité' },
+];
+const upcoming = [
+  { name: 'Data Privacy', text: 'Protection des données personnelles' },
+  { name: 'Awareness', text: 'Sensibilisation des équipes' },
+  { name: 'Quality', text: 'Qualité et amélioration continue' },
+];
+const frameworks = ['ISO/IEC 27001', 'PSSI-ES', 'COBIT', 'NIST', 'ITIL'];
+---
+<div>
+  {available.map(({ key, title, text, audience }) => (
+    <article>
+      <h3><span class="dot" style={`--dot: ${MODULES[key].color}`} aria-hidden="true"></span><a href={MODULES[key].href}>Gëstu {MODULES[key].name}</a></h3>
+      <p class="what"><strong>{title}</strong>{text}</p>
+      <p class="who">{audience}</p>
+    </article>
+  ))}
+  <article>
+    <h3><span class="dot" style="--dot: #475569" aria-hidden="true"></span>Gëstu Vendor <span class="tag">En préparation</span></h3>
+    <p class="what"><strong>Évaluer la sécurité de vos prestataires</strong>Évaluation, verdict, durée de validité et registre des prestataires qualifiés.</p>
+    <p class="who">Pour les achats et la sécurité</p>
+  </article>
+  <article>
+    <h3>À venir</h3>
+    <ul role="list">{upcoming.map(({ name, text }) => <li><strong>Gëstu {name}</strong>{text}</li>)}</ul>
+  </article>
+  <p class="frameworks"><strong>Référentiels intégrés</strong>{frameworks.map((name) => <span>{name}</span>)}<span class="own">et vos propres référentiels</span></p>
+</div>
+<style>
+  article { display: flex; flex-wrap: wrap; gap: 12px 40px; padding: 28px 0; border-top: 1px solid var(--line); }
+  h3 { flex: 1 1 240px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 12px; font-size: 24px; line-height: 1.3; letter-spacing: -0.02em; }
+  h3 a { color: var(--forest); }
+  .tag { padding: 4px 12px; border-radius: 999px; background: #f3f4f6; color: var(--text); font-size: 14px; letter-spacing: 0; }
+  .what { flex: 2 1 420px; min-width: 0; color: var(--text); }
+  .what strong { display: block; margin-bottom: 6px; font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .who { flex: 1 1 220px; font-size: 15px; color: var(--muted); }
+  ul { flex: 3.2 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px 32px; }
+  li { flex: 1 1 190px; color: var(--text); }
+  li strong { display: block; font-size: 18px; color: var(--ink); }
+  .frameworks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 32px; padding-top: 32px; border-top: 1px solid var(--line); font-size: 18px; }
+  .own { color: var(--muted); }
+  @media (max-width: 520px) { .what, ul { flex-basis: 100%; } }
+</style>

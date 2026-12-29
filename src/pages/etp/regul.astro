@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Columns from '../../components/Columns.astro';
+import Rows from '../../components/Rows.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import MeasureLadder from '../../components/visuals/MeasureLadder.astro';
+import { ETP_NAV } from '../../lib/site';
+
+const overview = [
+  { title: 'Le parc', text: 'Les entités assujetties, avec leurs infrastructures critiques identifiées.' },
+  { title: 'La conformité', text: "Le niveau atteint par chacune et son évolution d'une campagne à l'autre." },
+  { title: 'Les retards', text: "Les mesures ouvertes et les plans d'action qui dépassent leur échéance." },
+  { title: 'Les priorités', text: 'La liste des assujettis qui demandent une action du régulateur.' },
+];
+const steps = [
+  { title: 'Contrôler', text: "Lancez une mission ou une campagne sur plusieurs entités, avec le même référentiel et les mêmes règles d'évaluation." },
+  { title: 'Recueillir les remarques', text: "L'assujetti peut s'exprimer sur les constats. Ses remarques sont conservées, sans bloquer la procédure." },
+  { title: 'Décider', text: 'Rattachez une mesure aux constats qui la justifient, avec son fondement juridique et son échéance.' },
+  { title: 'Garder la preuve', text: 'Les mesures émises sont inscrites dans un journal probant, pour pouvoir en justifier plus tard.' },
+];
+const incidents = [
+  { title: 'Déclaration', text: "L'entité décrit l'incident et sa gravité." },
+  { title: 'Suivi', text: 'Le régulateur voit ce qui est ouvert et ce qui est traité dans les délais.' },
+  { title: 'Risque', text: "Dans Gëstu Risk, un incident peut relever la vraisemblance d'un risque." },
+];
+---
+<Base title="Gëstu Regul, supervision des assujettis | Gëstu Group" description="Supervisez votre parc d'assujettis, suivez les incidents et tracez chaque mesure, de la recommandation à la sanction." current="etp">
+  <PageHero kicker="Gëstu Regul" title="Supervisez vos assujettis et tracez chaque décision" lead="De la vue d'ensemble du parc à la mesure adressée à une entité, chaque décision s'appuie sur des constats documentés." subnav={{ label: 'Modules', items: ETP_NAV }}>
+    <MeasureLadder />
+  </PageHero>
+  <Section title="Savoir où agir en premier" lead="Le tableau de bord réunit ce qu'une autorité doit garder sous les yeux."><Columns items={overview} /></Section>
+  <Section title="Du contrôle à la mesure" tone="paper"><Rows items={steps} /></Section>
+  <Section title="Les incidents au même endroit" lead="Les assujettis déclarent leurs incidents cyber dans leur espace. Vous suivez leur traitement et le respect des délais." tone="forest"><Columns items={incidents} /></Section>
+  <CtaBand title="Parlons de votre dispositif de supervision" text="Vos textes, votre parc et vos procédures sont le point de départ." />
+</Base>

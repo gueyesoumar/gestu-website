@@ -1,0 +1,22 @@
+---
+import { MODULES, type ModuleKey } from '../lib/site';
+interface Props {
+  items: { module: ModuleKey; text: string }[];
+}
+---
+<ul role="list">
+  {Astro.props.items.map(({ module, text }) => (
+    <li>
+      <span class="dot" style={`--dot: ${MODULES[module].color}`} aria-hidden="true"></span>
+      <a href={MODULES[module].href}>Gëstu {MODULES[module].name}</a>
+      <p>{text}</p>
+    </li>
+  ))}
+</ul>
+<style>
+  li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 22px 0; border-top: 1px solid var(--rule); }
+  a { flex: 1 1 200px; color: inherit; font-size: 22px; font-weight: 700; }
+  a:hover { color: var(--gold-light); }
+  p { flex: 2.4 1 420px; min-width: 0; font-size: 17px; }
+  @media (max-width: 520px) { p { flex-basis: 100%; } }
+</style>

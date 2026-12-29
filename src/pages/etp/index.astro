@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Columns from '../../components/Columns.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ModuleChain from '../../components/ModuleChain.astro';
+import ModuleCatalogue from '../../components/ModuleCatalogue.astro';
+import Ecosystem from '../../components/visuals/Ecosystem.astro';
+
+const actors = [
+  { title: 'Entreprises', text: 'Elles pilotent leur conformité, leurs risques et leurs politiques.' },
+  { title: 'Cabinets', text: 'Ils auditent et accompagnent leurs clients dans un espace partagé.' },
+  { title: 'Régulateurs', text: 'Ils supervisent les entités de leur périmètre et suivent les mesures prises.' },
+  { title: 'Prestataires', text: 'Ils démontreront leur niveau de sécurité aux organisations qui font appel à eux.', tag: 'En préparation' },
+];
+const shared = ['Organisations', 'Référentiels', 'Preuves', "Plans d'action", "Piste d'audit"];
+const trust = [
+  { title: 'Données cloisonnées', text: 'Chaque organisation ne voit que ses propres données.' },
+  { title: 'Accès protégés', text: 'La connexion se fait avec une double authentification.' },
+  { title: 'Actions tracées', text: "La piste d'audit garde la trace des opérations sensibles." },
+  { title: 'À votre marque', text: 'Les cabinets présentent la plateforme avec leur logo et leurs couleurs.' },
+];
+---
+<Base title="Gëstu ETP, la plateforme de confiance numérique | Gëstu Group" description="Conformité, risques, politiques et supervision réunis dans un même écosystème, modulaire et connecté." current="etp">
+  <PageHero kicker="Gëstu ETP" title="Le système d'exploitation de votre confiance numérique" lead="Conformité, risques, politiques, supervision, prestataires, données personnelles : ces sujets dépendent les uns des autres. Gëstu ETP les réunit dans un même écosystème, modulaire et connecté, qui grandit avec vous.">
+    <Fragment slot="actions">
+      <a class="btn" href="/contact">Demander une démonstration</a>
+      <a class="btn btn-line" href="#modules">Voir les modules</a>
+    </Fragment>
+    <Ecosystem />
+  </PageHero>
+  <Section title="La confiance se construit à plusieurs" lead="Gëstu ETP ne relie pas seulement des modules. Il relie aussi ceux qui dirigent, ceux qui contrôlent et ceux qui rendent des comptes.">
+    <Columns items={actors} />
+    <div class="shared">
+      <strong>Un socle commun à tous</strong>
+      <ul role="list">{shared.map((item) => <li>{item}</li>)}</ul>
+    </div>
+  </Section>
+  <Section id="modules" title="Des modules qui se parlent" lead="Commencez par celui dont vous avez besoin. Les autres viennent s'y relier au fil du temps." tone="paper"><ModuleCatalogue /></Section>
+  <Section title="Un même écart, suivi d'un module à l'autre" lead="Un constat d'audit ne s'arrête pas au rapport. Il éclaire vos risques, fait évoluer vos politiques et prépare l'audit suivant." note="Exemple fictif, à titre d'illustration. Vos équipes valident chaque étape."><ModuleChain /></Section>
+  <Section title="Une plateforme de confiance doit d'abord en être digne" tone="mint"><Columns items={trust} /></Section>
+  <CtaBand title="Vous ne partez pas seul" text="Gëstu Group édite la plateforme et peut aussi vous accompagner : diagnostic, mise en place, formation de vos équipes." />
+</Base>
+<style>
+  .shared { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; padding: clamp(22px, 3vw, 32px); border-radius: 12px; background: var(--forest); color: #fff; }
+  strong { flex: 1 1 260px; font-size: 22px; line-height: 1.3; }
+  ul { flex: 2.4 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 18px; }
+  @media (max-width: 620px) { ul { flex-basis: 100%; } }
+</style>

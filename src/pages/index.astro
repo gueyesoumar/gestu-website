@@ -1,38 +1,107 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Origine from '../components/Origine.astro';
-import StatsBand from '../components/StatsBand.astro';
-import NarrativeScroll from '../components/NarrativeScroll.astro';
-import Trop from '../components/Trop.astro';
-import BeforeAfter from '../components/BeforeAfter.astro';
-import ComplianceOS from '../components/ComplianceOS.astro';
-import Pillars from '../components/Pillars.astro';
-import Walkthrough from '../components/Walkthrough.astro';
-import Problems from '../components/Problems.astro';
-import UseCases from '../components/UseCases.astro';
-import Demo from '../components/Demo.astro';
-import Ambition from '../components/Ambition.astro';
-import ContactForm from '../components/ContactForm.astro';
-import Footer from '../components/Footer.astro';
----
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Origin from '../components/Origin.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Fingerprint from '../components/visuals/Fingerprint.astro';
+import { MODULES } from '../lib/site';
 
-<Layout>
-  <Nav />
-  <Hero />
-  <Origine />
-  <StatsBand />
-  <NarrativeScroll />
-  <Trop />
-  <BeforeAfter />
-  <ComplianceOS />
-  <Pillars />
-  <Walkthrough />
-  <Problems />
-  <UseCases />
-  <Demo />
-  <Ambition />
-  <ContactForm />
-  <Footer />
-</Layout>
+const services = [
+  { name: 'Diagnostic', text: 'Mesurer la maturité et fixer les priorités' },
+  { name: 'Gouvernance et risques', text: 'Politique de sécurité, risques, schéma directeur' },
+  { name: 'Certification', text: 'Se préparer à ISO/IEC 27001' },
+  { name: 'Formation', text: 'Former les équipes et sensibiliser' },
+];
+const audiences = [
+  { title: "Cabinets d'audit et de conseil", quote: "Nous passons plus de temps sur les rapports que sur l'audit.", text: 'Conduisez toutes vos missions dans un même outil, à votre marque, et offrez à chaque client son propre espace.', modules: 'Comply, Risk, Policy', href: '/cabinets' },
+  { title: 'Entreprises et banques', quote: "Les exigences s'accumulent et les preuves sont partout.", text: "Réunissez obligations, preuves et plans d'action, et abordez vos audits avec une vue claire de ce qui manque.", modules: 'Comply, Risk, Policy', href: '/entreprises' },
+  { title: 'Autorités et régulateurs', quote: "Nous supervisons des dizaines d'entités avec des tableurs.", text: "Suivez votre parc d'assujettis, planifiez les contrôles et gardez la trace de chaque mesure prise.", modules: 'Regul, Risk', href: '/regulateurs' },
+];
+---
+<Base title="Gëstu Group, conseil et plateforme de confiance numérique" description="Gëstu Group édite la plateforme Gëstu ETP et conseille les organisations sur leur conformité, leurs risques et leurs politiques.">
+  <section class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <h1>Voir.<br />Comprendre.<br />Contrôler.</h1>
+        <p>Gëstu Group aide les organisations à maîtriser leur confiance numérique. Nous éditons la plateforme Gëstu ETP et nous conseillons ceux qui l'utilisent, comme ceux qui débutent.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Parler à un expert</a>
+          <a class="btn btn-line" href="/etp">Découvrir Gëstu ETP</a>
+        </div>
+      </div>
+      <div class="visual"><Fingerprint /></div>
+    </div>
+  </section>
+
+  <Section title="Deux métiers, un même objectif" lead="Une plateforme pour organiser le travail, des consultants pour décider et avancer. Vous pouvez choisir l'une, l'autre, ou les deux.">
+    <div class="duo">
+      <article class="platform">
+        <p class="label">Notre plateforme</p>
+        <h3>Gëstu ETP</h3>
+        <p class="text">Le système d'exploitation de votre confiance numérique : audits, supervision, risques et politiques reliés entre eux.</p>
+        <ul role="list">
+          {Object.values(MODULES).map(({ name, topic, color }) => <li><span class="dot" style={`--dot: ${color}`} aria-hidden="true"></span><strong>{name}</strong><span class="what">{topic}</span></li>)}
+        </ul>
+        <a class="btn" href="/etp">Découvrir Gëstu ETP</a>
+      </article>
+      <article class="advice">
+        <p class="label">Notre accompagnement</p>
+        <h3>Conseil et formation</h3>
+        <p class="text">Des experts pour savoir par où commencer, tenir le cap et rendre vos équipes autonomes.</p>
+        <ul role="list">
+          {services.map(({ name, text }) => <li><strong>{name}</strong><span class="what">{text}</span></li>)}
+        </ul>
+        <a class="btn btn-green" href="/conseil">Découvrir le conseil</a>
+      </article>
+    </div>
+  </Section>
+
+  <Section title="Pensé pour ceux qui contrôlent et ceux qui sont contrôlés" tone="paper" note="Situations types, et non des témoignages de clients.">
+    <div class="audiences">
+      {audiences.map(({ title, quote, text, modules, href }) => (
+        <article>
+          <h3>{title}</h3>
+          <p class="quote">« {quote} »</p>
+          <p class="text">{text}</p>
+          <p class="modules">Dans Gëstu ETP : {modules}</p>
+          <a href={href} aria-label={`Voir ce que nous proposons : ${title}`}>Voir ce que nous proposons</a>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Origin />
+  <ContactSection />
+</Base>
+<style>
+  .hero { padding: clamp(32px, 5vw, 64px) var(--gutter) clamp(48px, 7vw, 88px); background: var(--forest); color: #fff; }
+  .hero .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px; }
+  .copy { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 26px; }
+  .copy p { max-width: 46ch; font-size: 19px; }
+  .visual { flex: 1 1 420px; min-width: 0; }
+  h1 { font-size: clamp(44px, 6.2vw, 76px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 800; }
+
+  .duo { display: flex; flex-wrap: wrap; gap: 20px; }
+  .duo article { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 3.6vw, 44px); border-radius: 12px; }
+  .duo h3 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; }
+  .duo .text { font-size: 18px; }
+  .duo li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 15px 0; border-top: 1px solid var(--rule); }
+  .duo li strong { flex: 1 1 170px; font-size: 18px; line-height: 1.3; }
+  .duo .what { flex: 1.6 1 220px; line-height: 1.4; }
+  .duo .btn { margin-top: auto; }
+  .dot { width: 14px; height: 14px; }
+  .label { font-weight: 600; }
+  .platform { --rule: var(--leaf); background: var(--forest); color: #fff; }
+  .platform .label { color: var(--gold-light); }
+  .advice { --rule: #9fcfae; background: var(--mint); }
+  .advice .label { color: var(--green); }
+
+  .audiences { display: flex; flex-wrap: wrap; gap: 16px; }
+  .audiences article { flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px; padding: 28px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; }
+  .audiences h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.015em; }
+  .quote { font-weight: 600; line-height: 1.5; color: var(--green); }
+  .audiences .text { flex: 1; color: var(--text); }
+  .modules { font-size: 15px; color: var(--muted); }
+  .audiences a { padding: 10px 0; font-weight: 600; }
+  @media (max-width: 520px) { .copy, .visual, .duo article { flex-basis: 100%; } }
+</style>

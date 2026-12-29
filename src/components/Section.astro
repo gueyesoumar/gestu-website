@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+  note?: string;
+  id?: string;
+  tone?: 'white' | 'paper' | 'mint' | 'forest';
+}
+const { title, lead, note, id, tone = 'white' } = Astro.props;
+---
+<section id={id} class:list={['tone', `tone-${tone}`]}>
+  <div class="wrap stack">
+    <div class="head">
+      <h2 class="h2">{title}</h2>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    <slot />
+    {note && <p class="note">{note}</p>}
+  </div>
+</section>
+<style>
+  section { padding: clamp(56px, 8vw, 104px) var(--gutter); }
+  .stack { display: flex; flex-direction: column; gap: 40px; }
+  .head { display: flex; flex-direction: column; gap: 16px; }
+  .lead { color: var(--soft); }
+  .stack > .note { margin-top: -16px; }
+</style>

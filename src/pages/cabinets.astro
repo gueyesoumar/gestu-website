@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Situation from '../components/Situation.astro';
+import Section from '../components/Section.astro';
+import Columns from '../components/Columns.astro';
+import ModuleList from '../components/ModuleList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { AUDIENCE_NAV } from '../lib/site';
+
+const sides = [
+  { title: 'Votre équipe', items: ["L'avancement de toutes les missions", 'Les contrôles à évaluer et les preuves reçues', "La revue interne avant l'envoi au client", "Le rapport et le plan d'action"] },
+  { title: 'Votre client', items: ['Les questions et les documents attendus', "Ses échanges avec l'auditeur", "Les résultats, qu'il valide ou conteste", 'Ses actions, leurs échéances et leurs preuves'] },
+];
+const brand = [
+  { title: 'Votre marque', text: 'Votre logo et vos couleurs accompagnent vos clients dans leur espace.' },
+  { title: 'Vos référentiels', text: 'Utilisez ceux de la plateforme. Nous pouvons y ajouter les vôtres.' },
+  { title: 'Vos clients, séparés', text: "Les données d'un client ne sont pas visibles par un autre." },
+];
+---
+<Base title="Cabinets d'audit et de conseil | Gëstu Group" description="Toutes vos missions d'audit dans un même outil, à votre marque, avec un espace pour chaque client." current="public">
+  <PageHero kicker="Pour qui" title="Consacrez votre temps à l'audit, pas à sa logistique" lead="Toutes vos missions dans un même outil, à votre marque, avec un espace pour chaque client." tone="mint" subnav={{ label: 'Publics', items: AUDIENCE_NAV }}>
+    <Situation quote="Nous passons plus de temps sur les rapports que sur l'audit." items={['Des tableurs différents selon les équipes', 'Des preuves dispersées dans les boîtes mail', 'Des relances faites à la main']} />
+  </PageHero>
+  <Section title="Ce que voit votre équipe, ce que voit votre client" lead="Les deux côtés de la mission avancent ensemble, chacun avec ses propres droits.">
+    <div class="sides">
+      {sides.map(({ title, items }) => <div><h3>{title}</h3><ul role="list">{items.map((item) => <li>{item}</li>)}</ul></div>)}
+    </div>
+  </Section>
+  <Section title="Votre cabinet reste au premier plan" tone="paper"><Columns items={brand} /></Section>
+  <Section title="Les modules pour commencer" tone="forest">
+    <ModuleList items={[
+      { module: 'comply', text: "Conduire les missions, du cadrage au plan d'action." },
+      { module: 'risk', text: 'Prolonger un audit par le suivi des risques de votre client.' },
+      { module: 'policy', text: "L'aider à combler les politiques manquantes." },
+    ]} />
+  </Section>
+  <CtaBand title="Essayons avec une de vos missions" text="Choisissez un audit terminé. Nous vous montrons comment il se serait déroulé dans Gëstu ETP." />
+</Base>
+<style>
+  .sides { display: flex; flex-wrap: wrap; gap: 20px; }
+  .sides > div { flex: 1 1 400px; min-width: 0; padding: clamp(24px, 3vw, 36px); border-radius: 12px; background: var(--mist); }
+  .sides > div:first-child { background: var(--forest); color: #fff; }
+  h3 { margin-bottom: 16px; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; }
+  li { padding: 13px 0; border-top: 1px solid #b7dcc3; line-height: 1.5; }
+  .sides > div:first-child li { border-color: var(--leaf); }
+  @media (max-width: 520px) { .sides > div { flex-basis: 100%; } }
+</style>

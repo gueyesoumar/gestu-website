@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Columns from '../../components/Columns.astro';
+import Rows from '../../components/Rows.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import RiskMap from '../../components/visuals/RiskMap.astro';
+import { ETP_NAV } from '../../lib/site';
+
+const parts = [
+  { title: 'La menace', text: 'Ce qui peut arriver, et par qui ou par quoi.' },
+  { title: 'Les barrières', text: "Les contrôles et les politiques qui réduisent la vraisemblance ou l'impact." },
+  { title: 'Le bien touché', text: 'Une application, des données, un processus, un tiers ou un site.' },
+  { title: "L'événement redouté", text: "Ce que l'organisation veut éviter." },
+];
+const features = [
+  { title: 'Alimenté par vos audits', text: "Un constat ou un risque relevé en mission peut être versé au registre de l'organisation auditée." },
+  { title: 'Une protection qui se prouve', text: "Un contrôle ne réduit le risque que s'il a été évalué et approuvé. Une politique doit être appliquée." },
+  { title: 'Quatre façons de traiter', text: 'Réduire, accepter, transférer ou éviter. Le choix est inscrit dans le registre.' },
+  { title: 'Une question avant de décider', text: "Le simulateur « et si » montre l'effet attendu d'un traitement sur votre niveau de confiance." },
+];
+---
+<Base title="Gëstu Risk, gestion des risques | Gëstu Group" description="Décrivez vos scénarios de risque, évaluez-les et reliez-les aux contrôles et aux politiques qui vous protègent." current="etp">
+  <PageHero kicker="Gëstu Risk" title="Voyez vos risques, puis ce qui les fait baisser" lead="Décrivez vos scénarios, évaluez leur vraisemblance et leur impact, et reliez-les aux contrôles et aux politiques qui vous protègent." subnav={{ label: 'Modules', items: ETP_NAV }}>
+    <RiskMap />
+  </PageHero>
+  <Section title="Un risque se lit de la cause aux conséquences" lead="La démarche s'inspire de la méthode EBIOS RM. Chaque scénario réunit les mêmes éléments."><Columns items={parts} /></Section>
+  <Section title="Un registre relié au terrain" tone="paper"><Rows items={features} /></Section>
+  <CtaBand title="Commencez par vos cinq risques majeurs" text="Un premier échange suffit pour les poser et voir comment la plateforme les suit." />
+</Base>

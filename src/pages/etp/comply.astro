@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import Rows from '../../components/Rows.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ControlDemo from '../../components/ControlDemo.astro';
+import MissionCard from '../../components/visuals/MissionCard.astro';
+import { ETP_NAV } from '../../lib/site';
+
+const phases = ['Cadrage', 'Planification', 'Travaux', 'Revue interne', 'Validation client', 'Clôture', "Plan d'action"];
+const features = [
+  { title: 'Des questionnaires utiles', text: "Les questions sont reliées aux contrôles du référentiel. Les réponses de l'audité préparent leur évaluation." },
+  { title: "Un espace pour l'audité", text: 'Il répond, dépose ses documents, consulte ses résultats et suit ses actions, sans échange de fichiers par e-mail.' },
+  { title: 'Des conclusions relues', text: "La revue interne vérifie le travail des auditeurs avant qu'il ne parte chez le client." },
+  { title: 'Des documents prêts à relire', text: "Note de cadrage, compte rendu d'entretien et rapport d'audit sont produits en PDF. Le plan d'action s'exporte vers Excel." },
+];
+---
+<Base title="Gëstu Comply, audit et conformité | Gëstu Group" description="Menez vos audits du cadrage au plan d'action : référentiels, questionnaires, preuves, constats et rapport dans une seule mission." current="etp">
+  <PageHero kicker="Gëstu Comply" title="Menez vos audits du cadrage au plan d'action" lead="Une seule mission réunit le référentiel, les questionnaires, les preuves, les constats et le rapport. L'auditeur et l'audité travaillent sur les mêmes éléments." subnav={{ label: 'Modules', items: ETP_NAV }}>
+    <MissionCard />
+  </PageHero>
+  <Section title="Suivre un contrôle, de l'exigence au rapport" lead="Chaque conclusion reste reliée à sa preuve. Choisissez une étape pour voir ce qui se passe." note="Exemple fictif, à titre d'illustration.">
+    <ControlDemo />
+  </Section>
+  <Section title="Une mission en sept étapes" lead="Chacun sait où en est la mission et ce qui est attendu de lui." tone="mint">
+    <ol role="list" class="phases">
+      {phases.map((phase, index) => <li><span aria-hidden="true">{index + 1}</span>{phase}</li>)}
+    </ol>
+  </Section>
+  <Section title="Ce que Comply prend en charge"><Rows items={features} /></Section>
+  <CtaBand title="Voyez Comply sur votre référentiel" text="Montrez-nous un audit que vous menez aujourd'hui. Nous le parcourrons ensemble dans la plateforme." />
+</Base>
+<style>
+  .phases { display: flex; flex-wrap: wrap; gap: 12px 10px; }
+  li { flex: 1 1 130px; padding: 16px 14px; border-radius: 10px; background: #fff; font-weight: 600; line-height: 1.4; }
+  li:last-child { background: var(--forest); color: #fff; }
+  span { display: block; padding-bottom: 6px; font: 500 15px var(--mono); }
+</style>

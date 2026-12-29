@@ -1,0 +1,42 @@
+---
+const LIKELIHOOD = ['Rare', 'Possible', 'Probable', 'Quasi-sûr'];
+const IMPACT = ['Mineur', 'Modéré', 'Majeur', 'Critique'];
+/** [vraisemblance, impact], de 1 à 4, avant et après traitement. */
+type Point = [number, number];
+const risks: { name: string; before: Point; after: Point }[] = [
+  { name: 'Accès non autorisé', before: [3, 4], after: [1, 4] },
+  { name: 'Perte de données', before: [2, 3], after: [2, 2] },
+  { name: "Arrêt d'un prestataire", before: [4, 2], after: [3, 2] },
+];
+const left = (likelihood: number): number => 70 + 100 * (likelihood - 1);
+const top = (impact: number): number => 10 + 100 * (4 - impact);
+const color = (score: number): string => (score <= 3 ? '#40916c' : score <= 8 ? '#d4a843' : '#e07a5f');
+const levels = [1, 2, 3, 4];
+const dots = risks.map(({ before, after }) => ({
+  x1: left(before[0]) + 50, y1: top(before[1]) + 50, x2: left(after[0]) + 50, y2: top(after[1]) + 50,
+}));
+---
+<svg viewBox="-8 0 482 448" role="img" aria-label="Carte de trois risques fictifs selon leur vraisemblance et leur impact, avant et après traitement">
+  {levels.flatMap((l) => levels.map((i) => <rect x={left(l) + 3} y={top(i) + 3} width="94" height="94" rx="8" fill={color(l * i)} />))}
+  {dots.map(({ x1, y1, x2, y2 }, index) => (
+    <g stroke="#1b4332" stroke-width="3">
+      <path d={`M${x1} ${y1}L${x2} ${y2}`} stroke-dasharray="6 6" />
+      <circle cx={x1} cy={y1} r="20" fill="#fff" />
+      <circle cx={x2} cy={y2} r="20" fill="#1b4332" />
+      <text x={x1} y={y1 + 7} fill="#1b4332">{index + 1}</text>
+      <text x={x2} y={y2 + 7} fill="#fff">{index + 1}</text>
+    </g>
+  ))}
+  {LIKELIHOOD.map((label, i) => <text class="axis" x={left(i + 1) + 50} y="436">{label}</text>)}
+  {IMPACT.map((label, i) => <text class="axis side" x="62" y={top(i + 1) + 56}>{label}</text>)}
+</svg>
+<ol role="list">{risks.map(({ name }, index) => <li><strong>{index + 1}</strong> {name}</li>)}</ol>
+<p>En blanc, avant traitement. En vert, après. Exemple fictif.</p>
+<style>
+  svg { display: block; width: 100%; font-family: var(--font); font-size: 20px; font-weight: 700; text-anchor: middle; }
+  text { stroke: none; }
+  .axis { fill: #fff; font-size: 17px; font-weight: 500; }
+  .side { text-anchor: end; }
+  ol { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; }
+  p { margin-top: 10px; font-size: 14px; color: var(--on-forest); }
+</style>

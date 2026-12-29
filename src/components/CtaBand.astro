@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  text: string;
+  action?: string;
+  tone?: 'gold' | 'mint';
+}
+const { title, text, action = 'Demander une démonstration', tone = 'gold' } = Astro.props;
+---
+<section class:list={['tone', `tone-${tone}`]}>
+  <div class="wrap">
+    <div>
+      <h2 class="h2">{title}</h2>
+      <p class="lead">{text}</p>
+    </div>
+    <a class="btn btn-forest" href="/contact">{action}</a>
+  </div>
+</section>
+<style>
+  section { padding: clamp(56px, 8vw, 104px) var(--gutter); color: var(--forest); }
+  .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 56px; }
+  .wrap > div { flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px; }
+  .btn { align-self: center; }
+  @media (max-width: 520px) { .wrap > div { flex-basis: 100%; } }
+</style>

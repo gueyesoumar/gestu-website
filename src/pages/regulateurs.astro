@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Situation from '../components/Situation.astro';
+import Section from '../components/Section.astro';
+import Columns from '../components/Columns.astro';
+import Rows from '../components/Rows.astro';
+import ModuleList from '../components/ModuleList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { AUDIENCE_NAV } from '../lib/site';
+
+const cycle = [
+  { title: 'Connaître le parc', text: 'Recenser les assujettis et repérer les infrastructures critiques.' },
+  { title: 'Contrôler', text: 'Évaluer les entités avec un même référentiel, une par une ou par campagne.' },
+  { title: 'Décider', text: 'Choisir la mesure adaptée et fixer son échéance.' },
+  { title: 'Suivre', text: 'Vérifier les corrections et mesurer les progrès.' },
+];
+const needs = [
+  { title: 'Des décisions justifiables', text: 'Chaque mesure renvoie aux constats et au fondement juridique qui la motivent.' },
+  { title: 'Des rôles séparés', text: "Conduire un contrôle et émettre une mesure relèvent d'autorisations distinctes." },
+  { title: 'Vos propres textes', text: 'Nous intégrons vos référentiels nationaux ou sectoriels, à côté des normes internationales.' },
+  { title: "L'hébergement", text: 'Ses modalités se définissent avec vous, selon vos obligations.' },
+];
+---
+<Base title="Autorités et régulateurs | Gëstu Group" description="Planifiez vos contrôles, suivez les écarts dans la durée et justifiez les mesures que vous prenez." current="public">
+  <PageHero kicker="Pour qui" title="Une vue claire de votre parc, une trace de chaque décision" lead="Planifiez vos contrôles, suivez les écarts dans la durée et justifiez les mesures que vous prenez." tone="mint" subnav={{ label: 'Publics', items: AUDIENCE_NAV }}>
+    <Situation quote="Nous supervisons des dizaines d'entités avec des tableurs." items={['Des évaluations difficiles à comparer', 'Des mesures dont le suivi se perd', 'Des incidents signalés par des canaux différents']} />
+  </PageHero>
+  <Section title="Une supervision en continu" lead="Chaque cycle prépare le suivant."><Columns items={cycle} numbered /></Section>
+  <Section title="Des exigences propres à une autorité" tone="paper"><Rows items={needs} /></Section>
+  <Section title="Les modules pour commencer" tone="forest">
+    <ModuleList items={[
+      { module: 'regul', text: 'Superviser les entités, les mesures et les incidents.' },
+      { module: 'risk', text: 'Suivre les risques et leur traitement.' },
+    ]} />
+  </Section>
+  <CtaBand title="Construisons votre dispositif ensemble" text="Nous partons de vos textes et de la réalité de votre parc." action="Prendre contact" />
+</Base>

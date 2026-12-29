@@ -1,0 +1,22 @@
+---
+const measures = [
+  { name: 'Recommandation', text: 'Signaler et conseiller' },
+  { name: 'Mise en demeure', text: 'Exiger une correction datée' },
+  { name: 'Injonction', text: 'Ordonner la mesure' },
+  { name: 'Sanction', text: 'Décider des suites' },
+];
+---
+<ol role="list" aria-label="Échelle des mesures">
+  {measures.map(({ name, text }) => <li><strong>{name}</strong>{text}</li>)}
+</ol>
+<p>L'échelle des mesures dans Gëstu Regul.</p>
+<style>
+  ol { display: flex; flex-direction: column; gap: 10px; }
+  li { min-width: 200px; padding: 18px 22px; border-radius: 10px; color: var(--ink); line-height: 1.5; }
+  li:nth-child(1) { width: 58%; background: var(--mint); }
+  li:nth-child(2) { width: 72%; background: #f0dfae; }
+  li:nth-child(3) { width: 86%; background: var(--gold); }
+  li:nth-child(4) { background: #e07a5f; }
+  strong { display: block; font-size: 20px; }
+  p { margin-top: 14px; font-size: 14px; color: var(--on-forest); }
+</style>

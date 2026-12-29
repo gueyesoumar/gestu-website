@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Section from '../components/Section.astro';
+import Columns from '../components/Columns.astro';
+
+const next = [
+  { title: 'Nous lisons votre demande', text: 'Elle est transmise à la personne la mieux placée pour y répondre.' },
+  { title: 'Nous vous recontactons', text: 'Pour préciser votre contexte et convenir d\'un échange.' },
+  { title: 'Vous voyez du concret', text: 'Une démonstration ou une première proposition, selon votre besoin.' },
+];
+---
+<Base title="Contact | Gëstu Group" description="Demandez une démonstration de Gëstu ETP ou un échange avec nos consultants.">
+  <ContactSection heading="h1" />
+  <Section title="Et ensuite ?" tone="mint"><Columns items={next} /></Section>
+</Base>

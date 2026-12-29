@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Situation from '../components/Situation.astro';
+import Section from '../components/Section.astro';
+import Columns from '../components/Columns.astro';
+import Rows from '../components/Rows.astro';
+import ModuleList from '../components/ModuleList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { AUDIENCE_NAV } from '../lib/site';
+
+const questions = [
+  { title: 'Où en sommes-nous ?', text: 'Voyez le niveau de conformité par domaine et les écarts encore ouverts, sans attendre le prochain rapport.' },
+  { title: 'Que faut-il faire maintenant ?', text: 'Chaque action a un responsable, une échéance et une preuve de réalisation.' },
+  { title: 'Pouvons-nous le prouver ?', text: "Les documents restent rattachés aux exigences qu'ils justifient." },
+];
+const profiles = [
+  { title: 'Groupes', text: 'Suivez vos filiales avec une même méthode et comparez leur avancement.' },
+  { title: 'Banques et assurances', text: 'Reliez vos contrôles, vos risques et vos politiques pour répondre à votre superviseur.' },
+  { title: 'Première démarche', text: 'Pas encore de RSSI ? Nos consultants vous aident à fixer un périmètre réaliste.' },
+];
+---
+<Base title="Entreprises et banques | Gëstu Group" description="Réunissez vos obligations, vos preuves et vos plans d'action, et sachez à tout moment ce qui est prêt et ce qui manque." current="public">
+  <PageHero kicker="Pour qui" title="Soyez prêt avant que l'auditeur n'arrive" lead="Réunissez vos obligations, vos preuves et vos plans d'action. Vous savez à tout moment ce qui est prêt et ce qui manque." tone="mint" subnav={{ label: 'Publics', items: AUDIENCE_NAV }}>
+    <Situation quote="Les exigences s'accumulent et les preuves sont partout." items={['Les mêmes documents demandés plusieurs fois', "Des plans d'action qui perdent leur responsable", "Une direction sans vue d'ensemble"]} />
+  </PageHero>
+  <Section title="Trois questions auxquelles vous pourrez répondre"><Rows items={questions} /></Section>
+  <Section title="Selon votre organisation" tone="paper"><Columns items={profiles} /></Section>
+  <Section title="Les modules pour commencer" tone="forest">
+    <ModuleList items={[
+      { module: 'comply', text: "Suivre vos audits, vos preuves et vos plans d'action." },
+      { module: 'risk', text: 'Tenir un registre des risques relié à vos contrôles.' },
+      { module: 'policy', text: 'Faire approuver, connaître et réviser vos politiques.' },
+    ]} />
+  </Section>
+  <CtaBand title="Faisons le point sur votre prochaine échéance" text="Un audit, une certification ou une demande de votre superviseur : partons de là." />
+</Base>

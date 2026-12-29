@@ -1,0 +1,14 @@
+---
+import Plain from '../layouts/Plain.astro';
+import { company } from '../lib/site';
+---
+<Plain title="Mentions légales" description="Éditeur et hébergeur du site de Gëstu Group.">
+  <h2>Éditeur du site</h2>
+  <p>{company('legalName')}<br />{company('registration')}<br />{company('address')}<br />{company('email')}<br />{company('phone')}</p>
+  <h2>Responsable de la publication</h2>
+  <p>{company('publisher')}</p>
+  <h2>Hébergement</h2>
+  <p>Le site est hébergé par Vercel Inc., États-Unis (vercel.com).</p>
+  <h2>Contenus</h2>
+  <p>Les textes, les illustrations et le logo de ce site appartiennent à Gëstu Group, sauf mention contraire. Les noms de normes et de référentiels cités appartiennent à leurs propriétaires respectifs.</p>
+</Plain>
