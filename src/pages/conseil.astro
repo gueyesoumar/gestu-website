@@ -6,7 +6,7 @@ import Columns from '../components/Columns.astro';
 import ServicePath from '../components/ServicePath.astro';
 import CtaBand from '../components/CtaBand.astro';
 
-const questions = ['Quel est notre vrai niveau de maturité ?', 'On nous demande ISO/IEC 27001. Par où commencer ?', 'Qui peut former nos équipes ?'];
+const questions = ['Savons-nous vraiment où nous en sommes ?', 'Comment réussir notre passage au numérique ?', 'Comment rendre nos équipes autonomes ?'];
 const services = [
   { verb: 'Savoir', title: "Audit des systèmes d'information et de la sécurité", text: 'Nous examinons votre organisation, vos systèmes et votre niveau de sécurité. Vous repartez avec des constats clairs et des priorités.' },
   { verb: 'Décider', title: 'Gouvernance et risques', text: 'Politique de sécurité, cartographie des risques, schéma directeur, préparation à ISO/IEC 27001 : nous fixons avec vous les règles et le cap.' },
@@ -22,7 +22,7 @@ const method = [
 ];
 ---
 <Base title="Conseil et formation | Gëstu Group" description="Audit et sécurité, gouvernance et risques, projets numériques, conception de solutions et formation : un accompagnement jusqu'à l'autonomie." current="conseil">
-  <PageHero kicker="Conseil et formation" title="Des experts pour décider, puis avancer" lead="Nos consultants vous aident à savoir où vous en êtes, à fixer vos priorités et à rendre vos équipes autonomes." tone="white">
+  <PageHero kicker="Conseil et formation" title="Avancer avec vous, jusqu'à l'autonomie" lead="De l'état des lieux à la formation de vos équipes, nous vous aidons à voir clair, à décider et à réussir vos projets numériques en confiance." tone="white">
     <div class="asks">
       <p>Vous vous demandez peut-être</p>
       <ul role="list">{questions.map((question) => <li>{question}</li>)}</ul>
